@@ -1,0 +1,282 @@
+/* --- VARIABLES GLOBALES --- */
+:root {
+  --bg-color: #0a0a0a;         /* Negro profundo */
+  --card-bg: #161616;          /* Gris muy oscuro para tarjetas */
+  --primary-blue: #00e5ff;     /* Azul claro brillante (Cyan eléctrico) */
+  --primary-glow: rgba(0, 229, 255, 0.4);
+  --text-main: #ffffff;
+  --text-secondary: #b0b0b0;
+  --accent-purple: #bb86fc;    /* Púrpura secundario */
+  --danger: #ff4081;
+  --nav-height: 70px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- LAYOUT GLOBAL (SOLUCIÓN AL ESPACIO VACÍO) --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ESTA CLASE ES LA QUE CENTRA TODO EL CONTENIDO (ADMIN, HOME, ETC) */
+.main-wrapper {
+  flex: 1;                 /* Empuja el footer hacia abajo */
+  width: 100%;             /* Ocupa todo el ancho disponible */
+  max-width: 1400px;       /* Ancho máximo más amplio para que quepan tablas de admin */
+  margin: 0 auto;          /* CENTRA EL CONTENIDO HORIZONTALMENTE */
+  padding: 30px 20px;      /* Espacio interno */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Clase auxiliar para contenedores internos */
+.content-container {
+    width: 100%;
+}
+
+/* --- NAVBAR MODERNO --- */
+.navbar {
+  background-color: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px); /* Efecto vidrio */
+  height: var(--nav-height);
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: var(--primary-blue);
+  text-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* Estilos para el badge de usuario y logout */
+.user-badge {
+    margin-left: 10px;
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.logout-btn {
+    color: var(--danger) !important;
+}
+
+.logout-btn:hover {
+    text-shadow: 0 0 8px rgba(255, 64, 129, 0.4);
+}
+
+/* --- GRID DE PRODUCTOS (RESPONSIVE) --- */
+.grid-container {
+  display: grid;
+  /* Esto crea columnas automáticas que se ajustan al tamaño de pantalla */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* --- TARJETA DE PRODUCTO (CON EFECTO ZOOM) --- */
+.product-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* LA ANIMACIÓN DE ZOOM Y BRILLO */
+.product-card:hover {
+  transform: translateY(-5px) scale(1.03); /* Zoom leve y subida */
+  box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15); /* Sombra azul */
+  border-color: var(--primary-blue);
+}
+
+.product-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.product-price {
+  color: var(--primary-blue);
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: auto;
+}
+
+/* --- BOTONES --- */
+.btn {
+  background: linear-gradient(45deg, var(--primary-blue), #00b8d4);
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 229, 255, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px 15px;
+  border-radius: 6px;
+}
+
+.btn-secondary:hover {
+  border-color: #fff;
+  color: #fff;
+  background: rgba(255,255,255,0.05);
+}
+
+/* --- FORMULARIOS Y FILTROS --- */
+.filter-container {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  background: rgba(255,255,255,0.03);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.modern-input {
+  background-color: #222;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 6px;
+  outline: none;
+  font-family: inherit;
+}
+
+.modern-input:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 5px rgba(0, 229, 255, 0.3);
+}
+
+/* --- FOOTER --- */
+.footer {
+  background-color: #050505;
+  border-top: 1px solid #222;
+  padding: 40px 20px;
+  margin-top: 60px;
+  text-align: center;
+  color: #666;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1rem;
+    flex-direction: column;
+    height: auto;
+    padding-bottom: 15px;
+  }
+  
+  .nav-links {
+    margin-top: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+  
+  .detail-container {
+    flex-direction: column;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  
+  .footer-content > div {
+      text-align: center !important;
+  }
+}

@@ -1,0 +1,480 @@
+/* ========================================
+   TEMA GAMER: Negro profundo + Azul brillante
+   ======================================== */
+
+/* Variables CSS para colores consistentes */
+:root {
+  --dark-bg: #0a0e27;
+  --dark-secondary: #1a1f3a;
+  --bright-blue: #00d4ff;
+  --blue-glow: #0099ff;
+  --accent-purple: #bb86fc;
+  --success-green: #00e676;
+  --error-red: #ff5252;
+  --text-primary: #e0e0e0;
+  --text-secondary: #888888;
+  --border-dark: #333333;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+   ======================================== */
+.container {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--text-primary);
+  background: var(--dark-bg);
+  min-height: 100vh;
+  font-family: "Arial", sans-serif;
+  font-weight: 500;
+}
+
+/* ========================================
+   HEADER Y NAVEGACIÓN
+   ======================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--bright-blue);
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--bright-blue);
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  margin: 0;
+}
+
+.tabContainer {
+  display: flex;
+  gap: 30px;
+}
+
+.tabButton {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 8px 0;
+  transition: all 0.3s ease;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tabButton:hover {
+  color: var(--bright-blue);
+  transform: translateY(-2px);
+}
+
+.tabButton.active {
+  color: var(--bright-blue);
+  border-bottom: 3px solid var(--bright-blue);
+}
+
+/* ========================================
+   TARJETAS Y SECCIONES
+   ======================================== */
+.section {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tarjetas de Órdenes */
+.orderCard {
+  background: var(--dark-secondary);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-left: 5px solid var(--bright-blue);
+  border-top: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  box-shadow: 0 8px 16px rgba(0, 212, 255, 0.1), 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.orderCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 212, 255, 0.15), 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.orderTitle {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--bright-blue);
+}
+
+.orderDate {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.statusBadge {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.statusBadge.pagado {
+  background: rgba(0, 230, 118, 0.2);
+  color: var(--success-green);
+  border: 1px solid var(--success-green);
+}
+
+.statusBadge.pendiente {
+  background: rgba(187, 134, 252, 0.2);
+  color: var(--accent-purple);
+  border: 1px solid var(--accent-purple);
+}
+
+/* ========================================
+   FORMULARIO PRODUCTOS
+   ======================================== */
+.formCard {
+  background: var(--dark-secondary);
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 40px;
+  border: 1px solid var(--bright-blue);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+.formCard h3 {
+  color: var(--bright-blue);
+  margin-bottom: 25px;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.formRow {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.formGroup {
+  flex: 1;
+  min-width: 200px;
+}
+
+.formGroup label {
+  display: block;
+  color: var(--text-primary);
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: 12px;
+  background: #0f1429;
+  border: 2px solid var(--border-dark);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: inherit;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: var(--bright-blue);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.fileInput {
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btnPrimary {
+  background: var(--bright-blue);
+  color: var(--dark-bg);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+.btnPrimary:hover {
+  background: var(--blue-glow);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.btnSecondary {
+  background: var(--dark-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-dark);
+}
+
+.btnSecondary:hover {
+  border-color: var(--bright-blue);
+  color: var(--bright-blue);
+}
+
+.btnDelete {
+  background: rgba(255, 82, 82, 0.2);
+  color: var(--error-red);
+  border: 1px solid var(--error-red);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.btnDelete:hover {
+  background: var(--error-red);
+  color: white;
+  transform: scale(1.05);
+}
+
+.btnEdit {
+  background: rgba(0, 230, 118, 0.2);
+  color: var(--success-green);
+  border: 1px solid var(--success-green);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.btnEdit:hover {
+  background: var(--success-green);
+  color: var(--dark-bg);
+  transform: scale(1.05);
+}
+
+/* ========================================
+   TABLA
+   ======================================== */
+.tableContainer {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--bright-blue);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.1);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.table thead {
+  background: var(--dark-secondary);
+}
+
+.table th {
+  text-align: left;
+  padding: 15px;
+  border-bottom: 2px solid var(--bright-blue);
+  color: var(--bright-blue);
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.table td {
+  padding: 15px;
+  border-bottom: 1px solid var(--border-dark);
+  color: var(--text-primary);
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.typeBadge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.typeBadge.juego {
+  background: rgba(187, 134, 252, 0.2);
+  color: var(--accent-purple);
+  border: 1px solid var(--accent-purple);
+}
+
+.typeBadge.consola {
+  background: rgba(0, 212, 255, 0.2);
+  color: var(--bright-blue);
+  border: 1px solid var(--bright-blue);
+}
+
+.stockLow {
+  color: var(--error-red);
+  font-weight: bold;
+}
+
+.stockNormal {
+  color: var(--success-green);
+}
+
+/* ========================================
+   UTILIDADES
+   ======================================== */
+.row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.flex1 {
+  flex: 1;
+}
+
+.mb10 {
+  margin-bottom: 10px;
+}
+
+.mt15 {
+  margin-top: 15px;
+}
+
+.textRight {
+  text-align: right;
+}
+
+.colorGreen {
+  color: var(--success-green);
+}
+
+.colorBlue {
+  color: var(--bright-blue);
+}
+
+.colorPurple {
+  color: var(--accent-purple);
+}
+
+.fontSmall {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .tabContainer {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .tabButton {
+    font-size: 0.9rem;
+  }
+
+  .formRow {
+    gap: 10px;
+  }
+
+  .table {
+    font-size: 0.9rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 10px;
+  }
+
+  .buttonGroup {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
